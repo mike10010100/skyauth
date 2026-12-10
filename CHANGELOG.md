@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.15] - 2026-12-10
+
+### Changed
+
+- **Dependency & Security Updates**:
+  - Upgraded `serde_json` to `1.0.157` (resolving `RUSTSEC-2026-0649`, `RUSTSEC-2026-0650`, and `RUSTSEC-2026-0659`), `actix-web` to `4.21.0`, `http` to `1.6.0`, `sha2` to `0.11.3`, `rand` to `0.10.4`, `zeroize` to `1.9.2`, `ahash` to `0.8.16`, `rustls-webpki` to `0.103.17`, `webpki-roots` to `1.0.12`, `rustls-pki-types` to `1.16.0`, and dev-dependency `jsonschema` to `0.64.1`.
+  - Updated GitHub Actions workflow dependencies.
+
 ## [0.3.14] - 2026-11-28
 
 ### Added
