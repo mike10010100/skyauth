@@ -1,0 +1,6 @@
+# .cargo/mutants.toml
+# Configuration for cargo-mutants mutation testing.
+# Only sets test_tool so the shard file/feature filters in mutation.yml remain
+# the single source of truth for mutant population & kill-rate accounting.
+
+test_tool = "nextest"

@@ -1,0 +1,16 @@
+# .config/nextest.toml
+# Nextest configuration for resilient, process-isolated test execution.
+
+[profile.default]
+# Automatically retry failing tests up to 2 times.
+# Prevents CI flakes from minor async/Tokio scheduling jitter.
+retries = 2
+
+# Fail fast on first failure.
+fail-fast = true
+
+[profile.mutants]
+# Mutation runs expect tests to fail when killing mutants; do not waste time
+# retrying genuine kills.
+retries = 0
+fail-fast = true

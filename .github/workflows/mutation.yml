@@ -71,12 +71,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-mutants-
 
-      - name: Install cargo-mutants
+      - name: Install cargo-nextest & cargo-mutants
         uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2
         with:
-          tool: cargo-mutants
+          tool: cargo-nextest,cargo-mutants
 
       - name: Run mutation sweep (${{ matrix.shard.name }})
+        env:
+          NEXTEST_PROFILE: mutants
         # cargo-mutants exit codes: 0 = all caught, 2 = missed mutants, 3 = test
         # timeouts. Codes 2 and 3 are expected sweep outcomes that the kill-rate
         # gate below must still evaluate, so only those two are tolerated; every

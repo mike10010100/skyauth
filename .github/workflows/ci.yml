@@ -100,8 +100,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-test-
 
+      - name: Install cargo-nextest
+        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2
+        with:
+          tool: cargo-nextest
+
       - name: Run all tests
-        run: cargo test --all-targets --all-features
+        run: cargo nextest run --all-targets --all-features
 
       - name: Run documentation tests
         run: cargo test --doc --all-features
@@ -111,7 +116,7 @@ jobs:
         # packaging contract — this leg fails if a future change accidentally
         # makes a framework integration (axum/actix/tower) a default
         # dependency or breaks the feature-gated test cfgs.
-        run: cargo test --all-targets
+        run: cargo nextest run --all-targets
 
       - name: Verify ATProto Lexicon & RFC Schema Synchronization
         run: |
@@ -134,13 +139,15 @@ jobs:
         with:
           components: llvm-tools-preview
 
-      - name: Install cargo-llvm-cov
+      - name: Install cargo-nextest & cargo-llvm-cov
         uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2
         with:
-          tool: cargo-llvm-cov
+          tool: cargo-nextest,cargo-llvm-cov
 
       - name: Measure coverage with 90% gate
-        run: cargo llvm-cov --all-features --fail-under-lines 90
+        run: |
+          cargo llvm-cov clean --workspace
+          cargo llvm-cov nextest --all-features --fail-under-lines 90
 
   security-audit:
     name: Supply Chain & License Audit (cargo-deny)
