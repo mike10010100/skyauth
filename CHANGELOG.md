@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.16] - 2026-12-29
+
+### Changed
+
+- **Test, Coverage & Mutation Runner Standardization (`cargo-nextest`)**:
+  - Added `.config/nextest.toml` (`default` retry/fail-fast profile and `mutants` zero-retry profile) and `.cargo/mutants.toml` (`test_tool = "nextest"`).
+  - Switched CI test (`--all-features` and default `[]`), coverage (`cargo llvm-cov nextest`), and weekly `cargo-mutants` sweep workflows to `cargo-nextest` via prebuilt binaries (`taiki-e/install-action`), while keeping `cargo test --doc --all-features`.
+  - Updated `AGENTS.md` verification checklist to match the `cargo-nextest` pipeline.
+- **Dependency & Actions Updates**:
+  - Includes updated Rust dependencies (`rand 0.10.5`, `serde 1.0.230`, `tokio 1.54.2`, `ahash 0.8.17`, `actix-web 4.23.1`, `jsonschema 0.66.1`) and updated GitHub Actions pins from `main`.
+
 ## [0.3.15] - 2026-12-10
 
 ### Changed

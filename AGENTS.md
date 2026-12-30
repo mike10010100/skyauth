@@ -73,7 +73,7 @@ cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
 
 # 3. Run all unit and integration test suites
-cargo test --all-targets --all-features
+cargo nextest run --all-targets --all-features
 
 # 4. Run rustdoc examples (documentation tests)
 cargo test --doc --all-features
@@ -89,7 +89,7 @@ bash scripts/run_verus.sh
 cargo kani
 ```
 
-CI additionally enforces a coverage gate (`cargo llvm-cov --all-features --fail-under-lines 80`)
+CI additionally enforces a coverage gate (`cargo llvm-cov nextest --all-features --fail-under-lines 90`)
 and a supply-chain audit (`cargo-deny`); run the coverage gate locally when touching test
 coverage-sensitive code.
 
