@@ -72,7 +72,7 @@ jobs:
             ${{ runner.os }}-cargo-mutants-
 
       - name: Install cargo-nextest & cargo-mutants
-        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2
+        uses: taiki-e/install-action@fa9a24974447b01f323a039fb99616ba813a2037 # v2
         with:
           tool: cargo-nextest,cargo-mutants
 
